@@ -1,0 +1,27 @@
+services:
+  mongo:
+    image: bitnami/mongodb:6.0
+    restart: always
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+    ports:
+      - "27017:27017"
+    volumes:
+      - type: volume
+        source: db_data
+        target: /bitnami/mongodb
+
+  mongo-express:
+    image: mongo-express:1.0.2-20-alpine3.19
+    restart: always
+    ports:
+      - 8888:8081
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_BASICAUTH_USERNAME: ""
+      ME_CONFIG_BASICAUTH_PASSWORD: ""
+    depends_on:
+      - mongo
+
+volumes:
+  db_data:
